@@ -4,6 +4,14 @@
 
 目前信纸显示的是占位提示，尚未写入真正的信件内容。
 
+## 当前访问地址
+
+- 固定网址：<https://tudoujuaner.github.io/birthday-letter/>
+- GitHub 仓库：<https://github.com/tudoujuaner/birthday-letter>
+- GitHub Pages 已开启，并已启用 HTTPS。
+
+以后只修改 `letter.js` 并提交时，这个网址不会改变，已经指向它的二维码也不需要重新生成。
+
 ## 一、文件说明
 
 | 文件 | 作用 |
