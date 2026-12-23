@@ -1,0 +1,357 @@
+:root {
+  --ink: #49372f;
+  --cream: #fff8ed;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #6b4652;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- 背景 ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: #8d6470 url("assets/friends-sunset.png") 50% 60% / cover no-repeat;
+}
+
+/* 只做非常轻的上下压暗和暗角，让画面里的夕阳与人物仍然是主角。 */
+.backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(38, 21, 34, 0.18) 0%, rgba(38, 21, 34, 0) 28%, rgba(38, 21, 34, 0) 72%, rgba(38, 21, 34, 0.14) 100%),
+    radial-gradient(120% 86% at 50% 42%, rgba(39, 22, 34, 0) 55%, rgba(39, 22, 34, 0.15) 100%);
+}
+
+/* ---------- 信纸 ---------- */
+
+.scene {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 8vh 24px 33vh;
+  padding: clamp(32px, 8vh, 88px) clamp(18px, 4vw, 48px) 33vh;
+}
+
+.letter {
+  position: relative;
+  display: flex;
+  width: min(100%, 720px);
+  min-height: 50vh;
+  max-height: 59vh;
+  min-height: min(50vh, 460px);
+  max-height: calc(100vh - clamp(32px, 8vh, 88px) - 33vh);
+  padding: clamp(30px, 4.2vw, 58px) clamp(28px, 5.3vw, 70px) clamp(28px, 3.6vw, 48px);
+  color: var(--ink);
+  border: 1px solid rgba(255, 252, 244, 0.72);
+  border-radius: 3px;
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(80% 70% at 100% 100%, rgba(229, 191, 153, 0.22), rgba(229, 191, 153, 0) 65%),
+    linear-gradient(135deg, rgba(255, 251, 243, 0.955), rgba(250, 241, 225, 0.925) 58%, rgba(246, 233, 214, 0.93));
+  box-shadow:
+    0 32px 80px rgba(40, 20, 35, 0.28),
+    0 10px 26px rgba(40, 20, 35, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  backdrop-filter: blur(6px) saturate(1.05);
+}
+
+/* 纸面内侧一圈极淡的边，增加信纸的质感，不抢文字。 */
+.letter::before {
+  position: absolute;
+  inset: clamp(10px, 1.2vw, 16px);
+  content: "";
+  border: 1px solid rgba(142, 105, 76, 0.16);
+  pointer-events: none;
+}
+
+.letter__content {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding-right: 7px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 92, 69, 0.36) transparent;
+}
+
+.letter__content p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.letter__content p + p {
+  margin-top: 1.15em;
+}
+
+.letter__content p:last-child {
+  margin-bottom: 0;
+}
+
+.letter__content::selection,
+.letter__content p::selection {
+  background: rgba(221, 168, 120, 0.4);
+}
+
+.letter__content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter__content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter__content::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(128, 92, 69, 0.32);
+}
+
+.letter__content:focus-visible {
+  outline: 2px solid rgba(139, 99, 70, 0.55);
+  outline-offset: 5px;
+}
+
+/* ---------- 音乐 ---------- */
+
+.music-dock {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  left: clamp(16px, 3vw, 36px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  font-family: var(--sans);
+}
+
+.music-button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 17px 8px 9px;
+  color: var(--cream);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(255, 246, 230, 0.34);
+  border-radius: 999px;
+  background: rgba(41, 24, 36, 0.42);
+  box-shadow: 0 10px 30px rgba(33, 17, 29, 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-button:hover:not(:disabled) {
+  border-color: rgba(255, 246, 230, 0.52);
+  background: rgba(56, 34, 48, 0.54);
+}
+
+.music-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.music-button:focus-visible {
+  outline: 2px solid #fff2db;
+  outline-offset: 3px;
+}
+
+.music-button:disabled {
+  cursor: default;
+  opacity: 0.84;
+}
+
+.music-button__disc {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: #4c2f31;
+  background: #f4dfc7;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  place-items: center;
+}
+
+.music-button svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.music-button .icon-pause {
+  display: none;
+}
+
+.music-button[data-state="playing"] .icon-play {
+  display: none;
+}
+
+.music-button[data-state="playing"] .icon-pause {
+  display: block;
+}
+
+.music-fallback {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 14px;
+  color: #fff4e5;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 244, 228, 0.24);
+  border-radius: 999px;
+  background: rgba(36, 21, 30, 0.32);
+  box-shadow: 0 8px 24px rgba(33, 17, 29, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.music-fallback:hover {
+  background: rgba(40, 24, 34, 0.52);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.music-fallback:focus-visible {
+  outline: 2px solid #fff2db;
+  outline-offset: 3px;
+}
+
+.music-fallback[hidden] {
+  display: none;
+}
+
+/* 这个容器只承载官方播放器，不参与画面。 */
+.youtube-player {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.noscript-note {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  left: 20px;
+  z-index: 30;
+  margin: 0 auto;
+  padding: 12px 18px;
+  color: #fff8ed;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(41, 24, 36, 0.72);
+}
+
+/* ---------- 小屏幕 ---------- */
+
+@media (max-width: 620px) {
+  .scene {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .letter {
+    width: 100%;
+    padding: 34px 24px 28px;
+    border-radius: 2px;
+  }
+
+  .letter::before {
+    inset: 9px;
+  }
+
+  .letter__content {
+    padding-right: 4px;
+    font-size: clamp(16px, 4.4vw, 18px);
+    line-height: 2;
+    letter-spacing: 0.015em;
+  }
+
+  .music-dock {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    max-width: none;
+  }
+
+  .music-button {
+    font-size: 13px;
+  }
+}
+
+/* 动态视口高度：手机浏览器地址栏出现/收起时，信纸不会越过人物区域。 */
+@supports (height: 100svh) {
+  .scene {
+    min-height: 100svh;
+    padding-top: 8svh;
+    padding-top: clamp(32px, 8svh, 88px);
+    padding-bottom: 33svh;
+  }
+
+  .letter {
+    min-height: 50svh;
+    max-height: 59svh;
+    min-height: min(50svh, 460px);
+    max-height: calc(100svh - clamp(32px, 8svh, 88px) - 33svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-button {
+    transition: none;
+  }
+}

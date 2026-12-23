@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b08878">
+  <meta name="description" content="一封写给你的信。">
+  <title>写给你的信</title>
+
+  <link rel="preload" as="image" href="assets/friends-sunset.png">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="letter.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- 背景图完整铺满窗口；位置固定，不随信纸内容滚动。 -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- 信纸位于画面中央偏上，给远处的两位老人留出完整视野。 -->
+  <main class="scene">
+    <article class="letter" aria-label="写给你的信">
+      <div class="letter__content" id="letter-content" tabindex="0">
+        <p>（这里会放入写给你的信。）</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- 简洁的音乐控制；YouTube 播放器本身视觉隐藏，避免破坏画面。 -->
+  <div class="music-dock" id="music-dock">
+    <button
+      class="music-button"
+      id="music-toggle"
+      type="button"
+      data-state="loading"
+      aria-pressed="false"
+      aria-busy="true"
+      aria-label="播放背景音乐：周深《小美满》"
+      disabled>
+      <span class="music-button__disc" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8.2 5.6c0-.9 1-1.4 1.7-.9l9 6.4c.7.5.7 1.4 0 1.8l-9 6.4c-.7.5-1.7 0-1.7-.9V5.6Z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="7" y="5.5" width="3.4" height="13" rx="1.2"/>
+          <rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2"/>
+        </svg>
+      </span>
+      <span class="music-button__label" id="music-label">准备音乐…</span>
+    </button>
+
+    <!-- 嵌入失败或加载超时后才出现。 -->
+    <a
+      class="music-fallback"
+      id="music-fallback"
+      href="https://www.youtube.com/watch?v=9vT5ni5WDCY"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden>
+      在 YouTube 打开
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <!-- 官方 IFrame API 会把播放器挂载到这里。 -->
+  <div id="youtube-player" class="youtube-player" aria-hidden="true"></div>
+
+  <noscript>
+    <p class="noscript-note">请启用 JavaScript 以显示信件内容与背景音乐。</p>
+  </noscript>
+</body>
+</html>
